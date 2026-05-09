@@ -1,0 +1,57 @@
+name:                schema-has
+version:             0.1.0.0
+github:              "Serosh-commits/schema-has"
+license:             BSD-3-Clause
+author:              "Serosh"
+maintainer:          "Serosh"
+copyright:           "2026 Serosh"
+
+extra-source-files:
+- README.md
+- CHANGELOG.md
+
+description:         "Schema-Has: Scheme interpreter."
+
+dependencies:
+- base >= 4.7 && < 5
+- text
+- megaparsec
+- mtl
+- containers
+- parser-combinators
+
+ghc-options:
+- -Wall
+- -Wcompat
+- -Widentities
+- -Wincomplete-record-updates
+- -Wincomplete-uni-patterns
+- -Wmissing-export-lists
+- -Wmissing-home-modules
+- -Wpartial-fields
+- -Wredundant-constraints
+
+library:
+  source-dirs: src
+
+executables:
+  schema-has-exe:
+    main:                Main.hs
+    source-dirs:         app
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - schema-has
+
+tests:
+  schema-has-test:
+    main:                Spec.hs
+    source-dirs:         test
+    ghc-options:
+    - -threaded
+    - -rtsopts
+    - -with-rtsopts=-N
+    dependencies:
+    - schema-has
